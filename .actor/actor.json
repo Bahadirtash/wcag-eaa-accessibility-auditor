@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "name": "wcag-eaa-accessibility-auditor",
+  "title": "WCAG 2.1 AA & EU Accessibility Act (EAA / BFSG) Bulk Auditor (Rust)",
+  "description": "100% Pure Rust European Accessibility Act (Directive EU 2019/882 & Germany BFSG) and W3C WCAG 2.1 AA bulk webpage compliance auditor & Standby MCP server.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./openapi.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "WCAG 2.1 AA & EU Accessibility Act Audit Dataset",
+    "properties": {
+      "audits": {
+        "type": "string",
+        "title": "WCAG & EAA Compliance Audit Results",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  }
+}

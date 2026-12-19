@@ -1,0 +1,14 @@
+{
+  "title": "WCAG 2.1 AA & EU Accessibility Act Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target Webpage URLs",
+      "type": "array",
+      "description": "List of URLs to audit for W3C WCAG 2.1 AA & EU Accessibility Act (EAA 2019/882 / BFSG) compliance.",
+      "editor": "stringList",
+      "default": ["https://omni.bahatechsoftware.com"]
+    }
+  }
+}

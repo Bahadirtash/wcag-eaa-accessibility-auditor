@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "description": "Audited webpage URL" },
+      "wcagScore": { "type": "integer", "description": "0-100 WCAG 2.1 AA readiness score" },
+      "eaaComplianceStatus": { "type": "string", "description": "EAA 2019/882 statutory verdict" },
+      "hasHtmlLang": { "type": "boolean", "description": "WCAG 3.1.1 html lang present" },
+      "hasTitle": { "type": "boolean", "description": "WCAG 2.4.2 page title present" },
+      "hasH1": { "type": "boolean", "description": "Primary H1 heading present" },
+      "hasMainLandmark": { "type": "boolean", "description": "ARIA main landmark present" },
+      "viewportZoomLocked": { "type": "boolean", "description": "WCAG 1.4.4 zoom lock violation" },
+      "totalImages": { "type": "integer", "description": "Total img tags scanned" },
+      "imagesMissingAlt": { "type": "integer", "description": "Images missing alt attribute" },
+      "violations": { "type": "array", "description": "Actionable WCAG / EAA violations" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "WCAG 2.1 AA & EAA Audit Overview",
+      "transformation": {
+        "fields": ["url", "wcagScore", "eaaComplianceStatus", "hasHtmlLang", "hasTitle", "viewportZoomLocked", "imagesMissingAlt", "violations"]
+      },
+      "display": { "component": "table" }
+    }
+  }
+}
