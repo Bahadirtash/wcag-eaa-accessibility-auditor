@@ -4,6 +4,13 @@ version = "1.0.0"
 edition = "2021"
 description = "100% Pure Rust European Accessibility Act (EAA 2019/882 / BFSG) & W3C WCAG 2.1 AA Bulk Website Auditor & MCP Server"
 license = "MIT"
+repository = "https://github.com/Bahadirtash/wcag-eaa-accessibility-auditor"
+homepage = "https://omni.bahatechsoftware.com/eu-eaa-wcag-auditor.html"
+readme = "README.md"
+categories = ["command-line-utilities", "web-programming"]
+keywords = ["wcag", "accessibility", "eaa", "a11y", "mcp"]
+
+[workspace]
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
