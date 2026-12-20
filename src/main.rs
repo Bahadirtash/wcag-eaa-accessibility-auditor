@@ -1,3 +1,4 @@
+mod guard;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::io::{BufRead, BufReader, Read, Write};
@@ -107,11 +108,7 @@ pub fn audit_live_url(raw_url: &str) -> Value {
     } else {
         format!("https://{trimmed}")
     };
-    let html = Command::new("/usr/bin/curl")
-        .args(["-sSL", "--max-time", "10", "-A", "Mozilla/5.0 (compatible; BahaTechEAAWCAG/1.0)", &url])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default();
+    let html = guard::safe_curl(&url, "Mozilla/5.0 (compatible; BahaTechEAAWCAG/1.0)", 10, false, false);
     audit_html_wcag(&url, &html)
 }
 
@@ -210,10 +207,14 @@ fn handle_http(mut stream: TcpStream) {
     let method = parts.next().unwrap_or("");
     let path = parts.next().unwrap_or("/");
     let mut content_len = 0usize;
+    let mut gw_secret = String::new();
     loop {
         let mut line = String::new();
         if reader.read_line(&mut line).unwrap_or(0) == 0 || line == "\r\n" || line == "\n" {
             break;
+        }
+        if line.to_ascii_lowercase().starts_with("x-mcpize-proxy-secret:") {
+            gw_secret = line.splitn(2, ':').nth(1).unwrap_or("").trim().to_string();
         }
         if let Some((k, v)) = line.split_once(':') {
             if k.trim().eq_ignore_ascii_case("content-length") {
@@ -236,6 +237,10 @@ fn handle_http(mut stream: TcpStream) {
 
     if method == "GET" {
         send(&mut stream, 200, r#"{"service":"wcag-eaa-accessibility-auditor","status":"ready","engine":"100% Rust"}"#);
+        return;
+    }
+    if method == "POST" && path.starts_with("/mcp") && !guard::gateway_allows(&gw_secret) {
+        send(&mut stream, 401, r#"{"error":"unauthorized gateway"}"#);
         return;
     }
     if method == "POST" && path.starts_with("/mcp") {
