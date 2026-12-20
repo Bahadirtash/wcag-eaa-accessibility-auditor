@@ -63,7 +63,7 @@ Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/se
 ## Official Packages, Extensions & Pro License
 
 - **crates.io (100% Pure Rust CLI):** `cargo install wcag-eaa-accessibility-auditor` — [https://crates.io/crates/wcag-eaa-accessibility-auditor](https://crates.io/crates/wcag-eaa-accessibility-auditor)
-- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/@Bahadirtash/wcag-eaa-accessibility-auditor](https://glama.ai/mcp/servers/@Bahadirtash/wcag-eaa-accessibility-auditor)
+- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/Bahadirtash/wcag-eaa-accessibility-auditor](https://glama.ai/mcp/servers/Bahadirtash/wcag-eaa-accessibility-auditor)
 - **Mozilla Firefox Add-on:** [https://addons.mozilla.org/en-US/firefox/addon/eu-eaa-wcag-extension/](https://addons.mozilla.org/en-US/firefox/addon/eu-eaa-wcag-extension/)
 - **Open VSX (Cursor / Windsurf / VSCodium, Verified):** [https://open-vsx.org/extension/bahatech/accessshield-wcag-eaa](https://open-vsx.org/extension/bahatech/accessshield-wcag-eaa)
 - **24/7 x402 v2 / MonetizedMCP Endpoint (Base USDC):** `https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp`
