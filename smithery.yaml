@@ -1,0 +1,8 @@
+# Smithery.ai remote MCP configuration for wcag-eaa-accessibility-auditor
+startCommand:
+  type: "http"
+  configSchema:
+    type: "object"
+    properties: {}
+# Remote Streamable HTTP endpoint: https://bt-wcag-eaa-accessibility-auditor-193840800031.europe-west1.run.app/mcp
+# Description: 100% Rust EU Accessibility Act (EAA) & WCAG 2.2 AA accessibility auditor
