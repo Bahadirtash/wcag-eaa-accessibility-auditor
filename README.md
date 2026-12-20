@@ -57,3 +57,17 @@ Connect Claude Desktop, Cursor, or n8n AI Agents directly to `/mcp` (tool: `audi
 ## Inspect & Test Online (Glama MCP Directory)
 
 Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/servers/Bahadirtash/wcag-eaa-accessibility-auditor) or test JSON-RPC calls with [MCP Inspector](https://glama.ai/mcp/inspector).
+
+<!-- BAHATECH-ECOSYSTEM-START -->
+
+## Official Packages, Extensions & Pro License
+
+- **crates.io (100% Pure Rust CLI):** `cargo install wcag-eaa-accessibility-auditor` — [https://crates.io/crates/wcag-eaa-accessibility-auditor](https://crates.io/crates/wcag-eaa-accessibility-auditor)
+- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/@Bahadirtash/wcag-eaa-accessibility-auditor](https://glama.ai/mcp/servers/@Bahadirtash/wcag-eaa-accessibility-auditor)
+- **Mozilla Firefox Add-on:** [https://addons.mozilla.org/en-US/firefox/addon/eu-eaa-wcag-extension/](https://addons.mozilla.org/en-US/firefox/addon/eu-eaa-wcag-extension/)
+- **Open VSX (Cursor / Windsurf / VSCodium, Verified):** [https://open-vsx.org/extension/bahatech/accessshield-wcag-eaa](https://open-vsx.org/extension/bahatech/accessshield-wcag-eaa)
+- **24/7 x402 v2 / MonetizedMCP Endpoint (Base USDC):** `https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp`
+- **Interactive Compliance Guide:** [https://omni.bahatechsoftware.com/guides/eu-eaa-2019-882-wcag-audit-checklist.html](https://omni.bahatechsoftware.com/guides/eu-eaa-2019-882-wcag-audit-checklist.html)
+- **Instant Pro / Master Pass License (Polar.sh — Card / Apple Pay / Google Pay):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_oLSt1GS4mkOO24PxqgT3yZP6TiEnPKrjHOPu80sKe4h) • [All 15 Suites Storefront](https://omni.bahatechsoftware.com)
+
+<!-- BAHATECH-ECOSYSTEM-END -->
