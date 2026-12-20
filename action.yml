@@ -1,0 +1,44 @@
+name: "BahaTech EU EAA & WCAG 2.2 AA Accessibility Gate"
+description: "Audit live websites for EU Accessibility Act (EAA / BFSG) and ADA WCAG 2.2 AA violations in 100% pure Rust."
+author: "BahaTech Software LLC"
+branding:
+  icon: "check-circle"
+  color: "green"
+inputs:
+  target_url:
+    description: "Public HTTPS URL to audit for WCAG 2.2 AA & EU Accessibility Act compliance"
+    required: true
+    default: "https://omni.bahatechsoftware.com"
+runs:
+  using: "composite"
+  steps:
+    - name: Build & Run Rust WCAG/EAA Auditor
+      shell: bash
+      env:
+        TARGET_URL: ${{ inputs.target_url }}
+        PORT: "18082"
+      run: |
+        set -euo pipefail
+        cargo build --release --manifest-path "${{ github.action_path }}/Cargo.toml"
+        BIN="${{ github.action_path }}/target/release/wcag-eaa-accessibility-auditor"
+        "${BIN}" >/tmp/bt_action.log 2>&1 &
+        PID=$!
+        trap 'kill "$PID" 2>/dev/null || true' EXIT
+        for _ in $(seq 1 30); do
+          if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1; then break; fi
+          sleep 0.2
+        done
+        PAYLOAD=$(jq -n --arg url "$TARGET_URL" \
+          '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"audit_url_wcag_eaa",arguments:{url:$url}}}')
+        RES=$(curl -fsS -H "Content-Type: application/json" -d "$PAYLOAD" "http://127.0.0.1:${PORT}/mcp")
+        echo "$RES"
+        {
+          echo "## BahaTech EU EAA & WCAG 2.2 AA Audit"
+          echo "- **Target URL:** ${TARGET_URL}"
+          echo '```json'
+          echo "$RES" | jq -r '.result.content[0].text // .'
+          echo '```'
+          echo ""
+          echo "---"
+          echo "🚀 **Enterprise Upgrade:** [AccessShield EU Offline Studio + Statement Generator ($149 Lifetime)](https://omni.bahatechsoftware.com/eu-eaa-wcag-auditor.html) | [Apify Cloud API](https://apify.com/bahatech/wcag-eaa-accessibility-auditor) | [x402 Base USDC API](https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app)"
+        } >> "$GITHUB_STEP_SUMMARY"
