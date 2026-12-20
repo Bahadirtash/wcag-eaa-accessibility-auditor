@@ -1,5 +1,7 @@
 # 🦀 EU EAA 2025/2026 & ADA WCAG 2.2 AA Accessibility Compliance Auditor (`100% Rust`)
 
+[![Bahadirtash/wcag-eaa-accessibility-auditor MCP server](https://glama.ai/mcp/servers/Bahadirtash/wcag-eaa-accessibility-auditor/badges/score.svg)](https://glama.ai/mcp/servers/Bahadirtash/wcag-eaa-accessibility-auditor)
+
 High-speed **100% Pure Rust** EU **European Accessibility Act (EAA — Directive 2019/882, EN 301 549)** and **US ADA Title III WCAG 2.2 Level AA** HTML compliance scanner + **Standby MCP Server (`/mcp`)**.
 
 ## Why Agencies, E-Commerce Stores & SaaS Teams Run This Actor
@@ -25,3 +27,9 @@ With mandatory **European Accessibility Act (EAA)** enforcement across EU digita
 
 ## Standby AI Agent MCP Endpoint
 Connect Claude Desktop, Cursor, or n8n AI Agents directly to `/mcp` (tool: `audit_wcag_eaa_urls`). Enterprise offline suite: **[omni.bahatechsoftware.com](https://omni.bahatechsoftware.com/)**.
+
+---
+
+## Inspect & Test Online (Glama MCP Directory)
+
+Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/servers/Bahadirtash/wcag-eaa-accessibility-auditor) or test JSON-RPC calls with [MCP Inspector](https://glama.ai/mcp/inspector).
