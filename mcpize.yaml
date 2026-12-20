@@ -1,0 +1,18 @@
+version: 1
+name: wcag-eaa-accessibility-auditor
+description: "100% Rust EU EAA and WCAG 2.2 AA accessibility compliance auditor."
+runtime: container
+build:
+  dockerfile: Dockerfile
+startCommand:
+  type: http
+  command: /usr/local/bin/actor-bin
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xaDeB173949D1a810C77f4DF1647BdF011eb010de"
+  asset: usdc
+  tools:
+    - name: audit_url_wcag_eaa
+      price: "0.05"
+      description: "Audit a URL for WCAG 2.2 AA and EAA accessibility violations"
